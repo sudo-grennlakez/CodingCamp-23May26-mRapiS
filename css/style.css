@@ -1,0 +1,590 @@
+/* ============================================================
+   Personal Dashboard — css/style.css
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. CSS Reset & Base Styles
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Color palette */
+  --color-bg:          #f0f2f5;
+  --color-surface:     #ffffff;
+  --color-primary:     #4f6ef7;
+  --color-primary-dark:#3a56d4;
+  --color-success:     #22c55e;
+  --color-success-dark:#16a34a;
+  --color-danger:      #ef4444;
+  --color-danger-dark: #dc2626;
+  --color-neutral:     #6b7280;
+  --color-neutral-dark:#4b5563;
+  --color-text:        #1f2937;
+  --color-text-muted:  #6b7280;
+  --color-border:      #e5e7eb;
+
+  /* Typography */
+  --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-sm:   0.875rem;   /* 14px */
+  --font-size-lg:   1.125rem;   /* 18px */
+  --font-size-xl:   1.5rem;     /* 24px */
+  --font-size-2xl:  2rem;       /* 32px */
+  --font-size-3xl:  3rem;       /* 48px */
+
+  /* Spacing */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+
+  /* Radius & Shadow */
+  --radius:    0.75rem;
+  --shadow:    0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: var(--space-xl);
+}
+
+/* ------------------------------------------------------------
+   2. Dashboard Grid Layout
+   ------------------------------------------------------------ */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xl);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------
+   3. Widget Card Container
+   ------------------------------------------------------------ */
+.widget {
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-height: 220px;
+}
+
+.widget h2 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+/* ------------------------------------------------------------
+   4. Greetings Widget
+   ------------------------------------------------------------ */
+#widget-greetings {
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Clock — very large, dominant */
+#widget-greetings #clock {
+  font-size: var(--font-size-3xl); /* 3rem / 48px */
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.05em;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  line-height: 1.1;
+}
+
+/* Date — medium, muted */
+#widget-greetings #date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+/* Greeting — slightly larger than date, accented */
+#widget-greetings #greeting {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-top: var(--space-xs);
+}
+
+/* ------------------------------------------------------------
+   5. Timer Widget
+   ------------------------------------------------------------ */
+#widget-timer {
+  align-items: center;
+  text-align: center;
+}
+
+/* Large countdown display */
+#timer-display {
+  font-size: var(--font-size-3xl); /* 3rem / 48px */
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+/* Button row */
+.timer-controls {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.timer-controls button {
+  padding: var(--space-sm) var(--space-lg);
+  border: none;
+  border-radius: var(--radius);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s, transform 0.1s;
+  min-width: 80px;
+}
+
+/* Start — green */
+#timer-start {
+  background-color: var(--color-success);
+  color: #ffffff;
+}
+
+#timer-start:hover:not(:disabled) {
+  background-color: var(--color-success-dark);
+}
+
+/* Stop — red */
+#timer-stop {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+#timer-stop:hover:not(:disabled) {
+  background-color: var(--color-danger-dark);
+}
+
+/* Reset — gray */
+#timer-reset {
+  background-color: var(--color-neutral);
+  color: #ffffff;
+}
+
+#timer-reset:hover:not(:disabled) {
+  background-color: var(--color-neutral-dark);
+}
+
+/* Disabled state for all timer buttons */
+.timer-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------
+   6. Todo Widget
+   ------------------------------------------------------------ */
+
+/* Input row */
+.todo-input-row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.todo-input-row input[type="text"] {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.todo-input-row input[type="text"]:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.15);
+}
+
+#todo-add {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+#todo-add:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* List reset */
+#todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  overflow-y: auto;
+  max-height: 260px;
+}
+
+/* Individual task item */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 1.5);
+  background-color: var(--color-surface);
+  transition: background-color 0.15s;
+}
+
+.todo-item:hover {
+  background-color: #f8f9ff;
+}
+
+/* Completed task — strikethrough + muted */
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+/* Task text */
+.todo-text {
+  flex: 1;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+/* Toggle (check) button */
+.todo-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  color: var(--color-text-muted);
+}
+
+.todo-toggle:hover {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.todo-item.completed .todo-toggle {
+  border-color: var(--color-success);
+  background-color: var(--color-success);
+  color: #ffffff;
+}
+
+/* Edit and Delete action buttons */
+.todo-edit,
+.todo-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: calc(var(--radius) / 2);
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.5;
+  transition: opacity 0.2s, background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.todo-edit:hover {
+  opacity: 1;
+  background-color: rgba(79, 110, 247, 0.1);
+}
+
+.todo-delete:hover {
+  opacity: 1;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Inline edit input */
+.todo-edit-input {
+  flex: 1;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-primary);
+  border-radius: calc(var(--radius) / 1.5);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  color: var(--color-text);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.15);
+}
+
+/* Save / Cancel inline buttons */
+.todo-save,
+.todo-cancel {
+  padding: var(--space-xs) var(--space-sm);
+  border: none;
+  border-radius: calc(var(--radius) / 1.5);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.todo-save {
+  background-color: var(--color-success);
+  color: #ffffff;
+}
+
+.todo-save:hover {
+  background-color: var(--color-success-dark);
+}
+
+.todo-cancel {
+  background-color: var(--color-neutral);
+  color: #ffffff;
+}
+
+.todo-cancel:hover {
+  background-color: var(--color-neutral-dark);
+}
+
+/* ------------------------------------------------------------
+   7. Quick Links Widget
+   ------------------------------------------------------------ */
+
+/* Input row */
+.quicklinks-input-row {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.quicklinks-input-row input[type="text"] {
+  flex: 1;
+  min-width: 80px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.quicklinks-input-row input[type="text"]:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.15);
+}
+
+#quicklinks-add {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+#quicklinks-add:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* Links list */
+#quicklinks-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+/* Individual link item — chip/pill style */
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background-color: #f0f4ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 999px; /* pill shape */
+  padding: var(--space-xs) var(--space-md);
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.link-item:hover {
+  background-color: #e0e7ff;
+  border-color: var(--color-primary);
+  box-shadow: 0 2px 6px rgba(79, 110, 247, 0.15);
+}
+
+/* Anchor — styled as a clickable chip label */
+.link-anchor {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.link-anchor:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* Delete button — subtle, not intrusive */
+.link-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.8rem;
+  line-height: 1;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.link-delete:hover {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------
+   8. Interactive States & Visual Feedback (Requirement 6.4, 6.5)
+   ------------------------------------------------------------ */
+
+/* --- Focus styles for all input fields --- */
+.todo-edit-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.15);
+  outline: none;
+}
+
+/* --- Focus-visible styles for buttons (keyboard navigation) --- */
+.timer-controls button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+#todo-add:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+#quicklinks-add:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.todo-toggle:focus-visible {
+  outline: 3px solid var(--color-success);
+  outline-offset: 2px;
+}
+
+.todo-edit:focus-visible,
+.todo-delete:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.todo-save:focus-visible {
+  outline: 3px solid var(--color-success);
+  outline-offset: 2px;
+}
+
+.todo-cancel:focus-visible {
+  outline: 3px solid var(--color-neutral);
+  outline-offset: 2px;
+}
+
+.link-delete:focus-visible {
+  outline: 3px solid var(--color-danger);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.link-anchor:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* --- Hover state for todo-add and quicklinks-add (ensure transition) --- */
+#todo-add {
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#todo-add:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+#quicklinks-add {
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#quicklinks-add:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+/* --- Active (pressed) state for buttons --- */
+.timer-controls button:active:not(:disabled),
+#todo-add:active,
+#quicklinks-add:active,
+.todo-save:active,
+.todo-cancel:active {
+  transform: translateY(1px);
+  transition: background-color 0.2s, transform 0.05s;
+}

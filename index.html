@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dashboard-grid">
+
+    <!-- Greetings Widget -->
+    <section class="widget" id="widget-greetings">
+      <h2 id="clock">00:00</h2>
+      <p id="date"></p>
+      <p id="greeting"></p>
+    </section>
+
+    <!-- Focus Timer Widget -->
+    <section class="widget" id="widget-timer">
+      <h2>Focus Timer</h2>
+      <div id="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start">Start</button>
+        <button id="timer-stop" disabled>Stop</button>
+        <button id="timer-reset">Reset</button>
+      </div>
+    </section>
+
+    <!-- To-Do List Widget -->
+    <section class="widget" id="widget-todo">
+      <h2>To-Do List</h2>
+      <div class="todo-input-row">
+        <input type="text" id="todo-input" placeholder="Tambah tugas baru..." />
+        <button id="todo-add">Tambah</button>
+      </div>
+      <ul id="todo-list"></ul>
+    </section>
+
+    <!-- Quick Links Widget -->
+    <section class="widget" id="widget-quicklinks">
+      <h2>Quick Links</h2>
+      <div class="quicklinks-input-row">
+        <input type="text" id="quicklinks-label-input" placeholder="Label" />
+        <input type="text" id="quicklinks-url-input" placeholder="URL (https://...)" />
+        <button id="quicklinks-add">Tambah</button>
+      </div>
+      <ul id="quicklinks-list"></ul>
+    </section>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
